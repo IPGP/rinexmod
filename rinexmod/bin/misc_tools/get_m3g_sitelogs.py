@@ -130,6 +130,7 @@ def get_m3g_sitelogs(
         "PF": "OVPF",
         "QM": "REVOSIMA",
         "DJ": "OGA",
+        "VELI": "VELI"
     }
 
     # If observatory names are given, only download its/their sitelogs
