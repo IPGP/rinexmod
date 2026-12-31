@@ -59,6 +59,16 @@ def test_rinexmod_sitelog_gml(inputs, parameters, correct_out, tmp_path):
 
     compare_rinex_sections(output[0], correct_out)
 
+
+def test_antenna_z_pos_preserves_xy(tmp_path):
+    output = rimo_api.rinexmod(
+        rinex_in, str(tmp_path), modif_kw={"antenna_Z_pos": "1744663.25"}
+    )
+    position = next(line for line in get_section(output) if "APPROX POSITION XYZ" in line)
+
+    assert position[:42] == "  2907579.8450 -5400653.5930  1744663.2500"
+
+
 def compare_rinex_sections(produced_path, expected_path):
     prod_section = get_section(produced_path)
     exp_section = get_section(expected_path)
